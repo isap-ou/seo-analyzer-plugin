@@ -1,0 +1,20 @@
+{
+  "name": "isapp",
+  "interface": {
+    "displayName": "ISAPP"
+  },
+  "plugins": [
+    {
+      "name": "seo-analyzer",
+      "source": {
+        "source": "local",
+        "path": "./plugins/seo-analyzer"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

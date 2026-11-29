@@ -1,0 +1,4 @@
+interface:
+  display_name: "SEO Analyzer evidence"
+  short_description: "Get site data from SEO Analyzer as evidence"
+  default_prompt: "Use $seo-analyzer-evidence to get the Search Console, Bing, GA4, Cloudflare, CrUX and AI visibility data of my site from the seo-analyzer tools, and record it as evidence for the SEO skills."

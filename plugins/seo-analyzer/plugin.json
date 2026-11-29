@@ -1,0 +1,34 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "seo-analyzer",
+  "version": "1.0.0",
+  "description": "The SEO Analyzer MCP server (live data of your sites from Google, Bing, Cloudflare and AI search) and the SEO-AEO-GEO Ultimate skills in one plugin.",
+  "author": {
+    "name": "ISAPP",
+    "email": "contact@isapp.be",
+    "url": "https://isapp.be"
+  },
+  "homepage": "https://github.com/isap-ou/seo-analyzer-plugin#readme",
+  "repository": "https://github.com/isap-ou/seo-analyzer-plugin",
+  "license": "Apache-2.0",
+  "keywords": ["seo", "aeo", "geo", "ai-search", "search-console", "mcp"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "SEO Analyzer",
+        "shortDescription": "SEO, AEO, GEO with site data",
+        "longDescription": "Connects SEO Analyzer, which reads live data of your sites from Google Search Console, Bing, Cloudflare and AI search engines. Adds the SEO-AEO-GEO Ultimate skills for audits, plans and AI visibility work.",
+        "developerName": "ISAPP",
+        "category": "Productivity",
+        "capabilities": ["Read"],
+        "websiteURL": "https://seo.isap.dev",
+        "privacyPolicyURL": "https://seo.isap.dev/privacy",
+        "termsOfServiceURL": "https://seo.isap.dev/terms",
+        "defaultPrompt": [
+          "Use SEO Analyzer to audit my site with live search data.",
+          "Use SEO Analyzer to check how AI search engines mention my brand."
+        ]
+      }
+    }
+  }
+}

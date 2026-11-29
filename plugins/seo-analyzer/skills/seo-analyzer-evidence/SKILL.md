@@ -1,0 +1,111 @@
+---
+name: seo-analyzer-evidence
+description: Load before the first seo-analyzer MCP tool call, also inside a lane of the seo router. Use when an SEO, AEO, GEO, keyword, AI-visibility or site-audit task needs data about a site and the seo-analyzer tools are connected. Get the site data from the seo-analyzer tools (Search Console, Bing Webmaster Tools, GA4, Cloudflare, PageSpeed and CrUX, DataForSEO, the site connector) before you ask the user for exports, crawls or screenshots. Ask before a paid call, and turn each tool result into the evidence format of the skill that uses it.
+---
+
+# SEO Analyzer evidence
+
+The seo-analyzer MCP server reads live data of the sites that the user can access in SEO Analyzer (https://seo.isap.dev). This skill tells you which tool gives which evidence, and how to turn a tool result into evidence for the other skills of this plugin.
+
+The `seo` router screens its own 27 skills and does not list this skill. Load this skill yourself when a lane needs site data, and keep its rules for every seo-analyzer call in that lane.
+
+## When to use the tools
+
+1. Before you ask the user for a Search Console, Bing Webmaster Tools or GA4 export, a crawl, page HTML or a sitemap, check if a seo-analyzer tool gives the same data. Ask the user only when no tool gives it.
+2. Use only the tools that the client shows. A tool can be off for a site or a tenant, or the site can lack the connection that the tool needs. When a tool is missing or returns an error, record that as a limitation. Do not guess the data.
+3. Call `list-sites` first. Use the domain of a site as the `site` input of the other tools. If the user has more than one site and the task does not name one, ask which site.
+4. Do not invent tool names or inputs. Read the input schema of each tool in the client.
+
+## Evidence map
+
+| Evidence that a skill needs | Tool |
+|---|---|
+| Google clicks, impressions, CTR, position by query, page, country, device, date or search appearance | `search-analytics` |
+| Top pages by clicks | `top-pages` |
+| Queries of one page | `page-queries` |
+| Queries of one page whose words are not on the page | `content-gap` |
+| Index state, canonical, crawl and robots data of one URL in Google | `inspect-url` |
+| Index state of many URLs (max 20 a call, or from the sitemap) | `indexing-status` |
+| Google sitemap errors and warnings | `sitemaps-status` |
+| Bing clicks, impressions and positions by query or page | `bing-search-performance` |
+| Bing crawl errors and URLs with crawl issues | `bing-crawl-issues` |
+| Bing index state and traffic of URLs under a folder | `bing-index-explorer` |
+| Bing details of one URL | `bing-url-info` |
+| Bing sitemaps and feeds | `bing-sitemaps` |
+| Inbound links (backlinks) that Bing sees | `bing-inbound-links` |
+| Core Web Vitals of real users over time | `crux-history` |
+| Lighthouse scores, Core Web Vitals and fixes of one URL | `page-speed-insights` |
+| Keyword ideas with search volume and bids (Google Ads Keyword Planner) | `keyword-ideas` |
+| How people phrase searches (Google autocomplete) | `google-autocomplete` |
+| Relative demand in Bing | `bing-keyword-stats`, `bing-related-keywords` |
+| "People Also Ask" questions and related searches | `related-questions` |
+| Keyword difficulty, intent, volume, CPC | `keyword-difficulty` |
+| Who ranks now, SERP features, Google AI Overview citations | `serp-snapshot` |
+| Organic competitors | `find-competitors` |
+| Keywords of competitors (gap, shared, all) | `competitor-keywords` |
+| Brand mentions and citations in AI answers now (a live check) | `ai-visibility-check` |
+| AI visibility trends from stored weekly runs | `ai-visibility-report` |
+| Real ChatGPT and AI Overview answers that mention the site or brand | `llm-mentions` |
+| Visits from AI assistants (GA4) | `ai-referrals` |
+| AI bot requests to the site (Cloudflare) | `ai-crawler-hits` |
+| robots.txt, bot access, llms.txt, Markdown, JSON-LD readiness for AI search | `ai-readiness-check` |
+| On-page SEO audit of the sitemap pages | `site-audit` |
+| HTML and the SEO view of one page (title, meta, canonical, hreflang, headings, links, images, JSON-LD) | `get-page-html` |
+| Content blocks and SEO fields of one page | `get-page-content` |
+| Pages of the project in any status | `list-pages` |
+| The sitemap URLs that crawlers get | `get-sitemap` |
+| Source of one Statamic entry | `get-entry-source` |
+| A copywriting or analysis prompt of the project | `get-prompt` |
+
+## Calls that cost money
+
+`ai-visibility-check`, `llm-mentions`, `serp-snapshot`, `related-questions`, `keyword-difficulty`, `find-competitors` and `competitor-keywords` call paid APIs for each call. Most of these tool descriptions give the price. Treat each call as a cost-bearing action: tell the user what you want to call, why, and the estimated cost, and wait for a yes. Prefer the free tools when they give the same evidence. For AI visibility trends, use `ai-visibility-report` before a new `ai-visibility-check`.
+
+## How to turn a tool result into evidence
+
+`<suite-root>` is the plugin folder: `${CLAUDE_PLUGIN_ROOT}` in Claude Code, the installed plugin folder in Codex. Each skill of this plugin owns the format of its artifact. Read the `SKILL.md` and the schema of the skill that uses the data, and follow them. This section only maps a tool result onto those formats. In every case, first save the tool output unchanged in the work bundle under `raw/`, for example `raw/seo-analyzer/search-analytics-2026-11-01_2026-11-28.json`, and compute its SHA-256 (`shasum -a 256 <file>`).
+
+### Evidence records
+
+Use this for Research Packs, SEO Findings and the other artifacts that hold evidence records (`<suite-root>/manifests/artifact-schemas/evidence-record.schema.json`). Fill every required field:
+
+| Field | Value for a seo-analyzer tool result |
+|---|---|
+| `claim_id` | A new kebab-case ID, 3 to 64 characters, unique in the artifact. |
+| `claim` | The one fact that the data supports, no stronger than the data. |
+| `target_id` | When the artifact has scope targets (SEO Findings 1.1.0), the ID of the target that the data is about. Then `locale` and `source_url` must equal the values of that target. Follow the target rules of the skill. |
+| `classification` | See "Classification" below. |
+| `source_kind` | `direct_observation`. |
+| `engine`, `surface` | The data source, for example `Google Search Console` and `Google Search web results`. |
+| `locale` | The locale of the data as `xx-YY`, for example `nl-BE`, or `not_applicable` when the data has no locale. |
+| `source_title` | The tool and the subject, for example `Google Search Console search analytics of example.com (SEO Analyzer)`. |
+| `source_url` | The `https://` URL that the data is about: the page URL for a page tool, else the target URL. |
+| `source_published_or_updated_at` | `null`, unless the tool output gives a timestamp for the data. Do not infer it from the date window. |
+| `accessed_at` | The UTC time of the call with `Z`, for example `2026-11-29T14:05:00Z`. |
+| `raw_evidence_ref` | The `raw/` path of the saved tool output. |
+| `raw_evidence_sha256` | The SHA-256 of that file. |
+| `observation_method` | The tool name and its inputs, for example `seo-analyzer MCP tool search-analytics, site example.com, dimensions query,page, 2026-11-01..2026-11-28`. |
+| `limitations` | An array of strings, one limit of the data in each. Examples from the tool descriptions: Bing query data is weekly; CrUX updates each Monday; Google autocomplete is an unofficial endpoint; ChatGPT data of `llm-mentions` is for the United States in English only; one `ai-visibility-check` is a small sample of runs. |
+
+A direct observation expires as current evidence after 14 days (`<suite-root>/skills/ai-search-research/references/evidence-policy.md`). Call the tool again for a current claim.
+
+### Classification
+
+- `confirmed`: first-party measurements that a new call gives again for the same inputs. These are the Search Console tools, the Bing Webmaster Tools crawl, index, URL, sitemap, link and search performance tools, `ai-referrals`, `ai-crawler-hits`, `crux-history`, and the site connector tools (`get-page-html`, `get-page-content`, `list-pages`, `get-sitemap`, `site-audit`, `ai-readiness-check`, `content-gap`).
+- `experimental`: samples and modelled numbers. These are AI answers (`ai-visibility-check`, `ai-visibility-report`, `llm-mentions`, the AI Overview part of `serp-snapshot`), one SERP snapshot, keyword volumes, difficulty, competitor and traffic estimates (`keyword-ideas`, `keyword-difficulty`, `find-competitors`, `competitor-keywords`, `bing-keyword-stats`, `bing-related-keywords`), `google-autocomplete`, `related-questions`, and the Lighthouse lab scores of `page-speed-insights`. Give the method, the date and the limits, and do not make them a mandatory gate.
+
+### SEO Performance runs
+
+`seo-performance` does not take a raw tool output. It needs the normalized source envelope, version `1.0.0`, with exactly the keys that `<suite-root>/docs/DATA-IMPORT-ADAPTERS.md` lists. Build that envelope from the tool output:
+
+1. Keep the raw tool output under `raw/` as the provider export.
+2. Write the envelope as a separate JSON file under `raw/`. Copy the rows of the tool output without changing them. Set a field to `null` when the tool did not measure it. Set `export_method` to the tool name and its inputs.
+3. Use the envelope as `raw_source_ref` and its SHA-256 as `raw_source_sha256`. Run the validator of the skill.
+
+A tool result replaces a user CSV export. Skip `scripts/import_seo_exports.py` for it, but still build the envelope that the skill needs.
+
+## Boundaries
+
+- The tools read data. They do not change the site. A change to the site goes through the owner of the site.
+- Do not present search or AI-answer data as a guarantee of rankings, citations or traffic.
+- Keep personal data out of the work documents. The tools return aggregated data. Do not add user-level data from other sources.

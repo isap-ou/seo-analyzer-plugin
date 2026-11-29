@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "seo-analyzer",
+  "displayName": "SEO Analyzer",
+  "version": "1.0.0",
+  "description": "The SEO Analyzer MCP server (live data of your sites from Google, Bing, Cloudflare and AI search) and the SEO-AEO-GEO Ultimate skills in one plugin.",
+  "author": {
+    "name": "ISAPP",
+    "email": "contact@isapp.be",
+    "url": "https://isapp.be"
+  },
+  "homepage": "https://github.com/isap-ou/seo-analyzer-plugin#readme",
+  "repository": "https://github.com/isap-ou/seo-analyzer-plugin",
+  "privacyPolicyUrl": "https://seo.isap.dev/privacy",
+  "license": "Apache-2.0",
+  "keywords": ["seo", "aeo", "geo", "ai-search", "search-console", "mcp"]
+}
