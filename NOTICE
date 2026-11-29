@@ -1,19 +1,7 @@
 SEO Analyzer plugin
 Copyright 2026 ISAPP (https://isapp.be)
 
-This product includes the SEO-AEO-GEO Ultimate skill suite in
-plugins/seo-analyzer/ (all files except .claude-plugin/, plugin.json,
-.mcp.json, mcp.json, UPSTREAM.json and skills/seo-analyzer-evidence/).
-Source: https://github.com/oegeyilmaz9/seo-aeo-geo-ultimate
-The exact tag and commit are in plugins/seo-analyzer/UPSTREAM.json.
-The suite is licensed under the Apache License, Version 2.0, and is not modified.
-Its NOTICE file follows:
-
------------------------------------------------------------------------------
-SEO-AEO-GEO Ultimate
-Copyright 2026 Oegeyilmaz9
-
-This product includes original skill instructions, schemas, validators, and
-generic test fixtures. Third-party sources are linked for attribution and
-research; their content is not redistributed as part of this repository.
------------------------------------------------------------------------------
+The marketplace files in this repository list the SEO-AEO-GEO Ultimate plugin
+by Oegeyilmaz9 (https://github.com/oegeyilmaz9/seo-aeo-geo-ultimate). They only
+point to the author's repository. This repository does not copy or change that
+plugin. It keeps its own license and notice.
