@@ -11,7 +11,25 @@
     {
       "name": "seo-analyzer",
       "source": "./plugins/seo-analyzer",
-      "description": "The SEO Analyzer MCP server and the SEO-AEO-GEO Ultimate skills in one plugin.",
+      "description": "The SEO Analyzer MCP server and a skill that turns its site data into SEO evidence. Installs the SEO-AEO-GEO Ultimate plugin as a dependency.",
+      "category": "productivity"
+    },
+    {
+      "name": "seo-aeo-geo-ultimate",
+      "source": {
+        "source": "github",
+        "repo": "oegeyilmaz9/seo-aeo-geo-ultimate",
+        "ref": "v3.3.1",
+        "sha": "c24067b1b91eb4e11320b1bf75b43fe7a03a28d2"
+      },
+      "displayName": "SEO-AEO-GEO Ultimate",
+      "description": "SEO-AEO-GEO Ultimate by Oegeyilmaz9: 27 evidence-first SEO, AEO, GEO and AI-search skills. Fetched from the author's repository.",
+      "author": {
+        "name": "Oegeyilmaz9",
+        "url": "https://github.com/oegeyilmaz9"
+      },
+      "homepage": "https://github.com/oegeyilmaz9/seo-aeo-geo-ultimate#readme",
+      "license": "Apache-2.0",
       "category": "productivity"
     }
   ]

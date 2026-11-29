@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "seo-analyzer",
-  "version": "1.0.0",
-  "description": "The SEO Analyzer MCP server (live data of your sites from Google, Bing, Cloudflare and AI search) and the SEO-AEO-GEO Ultimate skills in one plugin.",
+  "version": "2.0.0",
+  "description": "The SEO Analyzer MCP server (live data of your sites from Google, Bing, Cloudflare and AI search) and a skill that turns this data into SEO evidence. Use it with the SEO-AEO-GEO Ultimate plugin by Oegeyilmaz9 from the same marketplace.",
   "author": {
     "name": "ISAPP",
     "email": "contact@isapp.be",
@@ -17,7 +17,7 @@
       "interface": {
         "displayName": "SEO Analyzer",
         "shortDescription": "SEO, AEO, GEO with site data",
-        "longDescription": "Connects SEO Analyzer, which reads live data of your sites from Google Search Console, Bing, Cloudflare and AI search engines. Adds the SEO-AEO-GEO Ultimate skills for audits, plans and AI visibility work.",
+        "longDescription": "Connects SEO Analyzer, which reads live data of your sites from Google Search Console, Bing, Cloudflare and AI search engines. Adds a skill that turns this data into evidence for the SEO-AEO-GEO Ultimate skills. Install the SEO-AEO-GEO Ultimate plugin from the same marketplace for audits, plans and AI visibility work.",
         "developerName": "ISAPP",
         "category": "Productivity",
         "capabilities": ["Read"],

@@ -5,7 +5,7 @@ description: Load before the first seo-analyzer MCP tool call, also inside a lan
 
 # SEO Analyzer evidence
 
-The seo-analyzer MCP server reads live data of the sites that the user can access in SEO Analyzer (https://seo.isap.dev). This skill tells you which tool gives which evidence, and how to turn a tool result into evidence for the other skills of this plugin.
+The seo-analyzer MCP server reads live data of the sites that the user can access in SEO Analyzer (https://seo.isap.dev). This skill tells you which tool gives which evidence, and how to turn a tool result into evidence for the skills of the SEO-AEO-GEO Ultimate plugin. That plugin is a separate plugin by Oegeyilmaz9 in the same marketplace.
 
 The `seo` router screens its own 27 skills and does not list this skill. Load this skill yourself when a lane needs site data, and keep its rules for every seo-analyzer call in that lane.
 
@@ -63,7 +63,7 @@ The `seo` router screens its own 27 skills and does not list this skill. Load th
 
 ## How to turn a tool result into evidence
 
-`<suite-root>` is the plugin folder: `${CLAUDE_PLUGIN_ROOT}` in Claude Code, the installed plugin folder in Codex. Each skill of this plugin owns the format of its artifact. Read the `SKILL.md` and the schema of the skill that uses the data, and follow them. This section only maps a tool result onto those formats. In every case, first save the tool output unchanged in the work bundle under `raw/`, for example `raw/seo-analyzer/search-analytics-2026-11-01_2026-11-28.json`, and compute its SHA-256 (`shasum -a 256 <file>`).
+`<suite-root>` is the root folder of the installed SEO-AEO-GEO Ultimate plugin, the folder that holds its `skills/`, `scripts/`, `docs/` and `manifests/`. Resolve it as the `SKILL.md` of the consuming skill says. It is not the folder of this plugin, so do not use the `${CLAUDE_PLUGIN_ROOT}` of this skill for it. If the SEO-AEO-GEO Ultimate plugin is not installed, tell the user to install `seo-aeo-geo-ultimate` from the same marketplace. Each SEO-AEO-GEO Ultimate skill owns the format of its artifact. Read the `SKILL.md` and the schema of the skill that uses the data, and follow them. This section only maps a tool result onto those formats. In every case, first save the tool output unchanged in the work bundle under `raw/`, for example `raw/seo-analyzer/search-analytics-2026-11-01_2026-11-28.json`, and compute its SHA-256 (`shasum -a 256 <file>`).
 
 ### Evidence records
 

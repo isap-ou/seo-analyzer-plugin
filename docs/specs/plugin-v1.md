@@ -1,6 +1,6 @@
 # Spec: SEO Analyzer plugin v1
 
-Status: Implemented (2026-11-29)
+Status: Superseded by [plugin-v2.md](plugin-v2.md) (2026-11-29). Implemented in v1.0.0.
 
 ## Context and goal
 

@@ -1,0 +1,41 @@
+name: Bump seo-aeo-geo-ultimate pin
+
+# Moves the pin of the upstream plugin in both marketplace files to the latest
+# upstream release and commits the change to main. See docs/specs/plugin-v2.md (FR-8).
+
+on:
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bump-upstream
+  cancel-in-progress: false
+
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - name: Move the pin to the latest upstream release
+        id: bump
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/scripts/bump-upstream.sh .
+
+      - name: Commit the new pin to main
+        if: steps.bump.outputs.changed == 'true'
+        env:
+          TAG: ${{ steps.bump.outputs.tag }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .claude-plugin/marketplace.json .agents/plugins/marketplace.json
+          git commit -m "Pin seo-aeo-geo-ultimate to ${TAG}"
+          git push origin HEAD:main
