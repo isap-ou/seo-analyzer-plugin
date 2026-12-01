@@ -15,15 +15,18 @@ The `seo` router screens its own 27 skills and does not list this skill. Load th
 2. Use only the tools that the client shows. A tool can be off for a site or a tenant, or the site can lack the connection that the tool needs. When a tool is missing or returns an error, record that as a limitation. Do not guess the data.
 3. Call `list-sites` first. Use the domain of a site as the `site` input of the other tools. If the user has more than one site and the task does not name one, ask which site.
 4. Do not invent tool names or inputs. Read the input schema of each tool in the client.
+5. When a tool fails because a connection is missing or broken, read the status with the panel tools `site-details`, `hub-dashboard` or `list-credentials` before you ask the user. These tools only read. The other panel tools change the settings in SEO Analyzer, and `check-integration` stores a new status too. Never call such a tool without the user's yes.
 
 ## Evidence map
 
 | Evidence that a skill needs | Tool |
 |---|---|
-| Google clicks, impressions, CTR, position by query, page, country, device, date or search appearance | `search-analytics` |
+| Google clicks, impressions, CTR, position by query, page, country, device, date or search appearance; brand and non-brand sums with the query dimension | `search-analytics` |
 | Top pages by clicks | `top-pages` |
-| Queries of one page | `page-queries` |
+| Queries of one page, with brand and non-brand sums | `page-queries` |
 | Queries of one page whose words are not on the page | `content-gap` |
+| Quick wins of one page: non-brand queries at position 4 to 20, a low CTR in the top 3, the top query not in the title, H1 or meta description, a missing, short or long title and description | `page-opportunities` |
+| Query changes against the period before: improved, declined, new and lost queries, position bands, brand and non-brand totals, clicks per device and country | `query-changes` |
 | Index state, canonical, crawl and robots data of one URL in Google | `inspect-url` |
 | Index state of many URLs (max 20 a call, or from the sitemap) | `indexing-status` |
 | Google sitemap errors and warnings | `sitemaps-status` |
@@ -44,18 +47,26 @@ The `seo` router screens its own 27 skills and does not list this skill. Load th
 | Organic competitors | `find-competitors` |
 | Keywords of competitors (gap, shared, all) | `competitor-keywords` |
 | Brand mentions and citations in AI answers now (a live check) | `ai-visibility-check` |
-| AI visibility trends from stored weekly runs | `ai-visibility-report` |
+| AI visibility trends from stored weekly runs, share of voice against competitors (all engines and each engine), the leaderboard of recommended companies, the period before | `ai-visibility-report` |
 | Real ChatGPT and AI Overview answers that mention the site or brand | `llm-mentions` |
 | Visits from AI assistants (GA4) | `ai-referrals` |
 | AI bot requests to the site (Cloudflare) | `ai-crawler-hits` |
 | robots.txt, bot access, llms.txt, Markdown, JSON-LD readiness for AI search | `ai-readiness-check` |
-| On-page SEO audit of the sitemap pages | `site-audit` |
-| HTML and the SEO view of one page (title, meta, canonical, hreflang, headings, links, images, JSON-LD) | `get-page-html` |
+| On-page SEO audit of the sitemap pages: canonical, title and description, H1, snippet text, alt text, html lang, hreflang, Open Graph and Twitter tags, WebSite and BreadcrumbList JSON-LD, internal links | `site-audit` |
+| HTML and the SEO view of one page (title, meta, canonical, hreflang, headings, links, images, JSON-LD, html lang, Open Graph, Twitter, googlebot meta, tag counts) | `get-page-html` |
 | Content blocks and SEO fields of one page | `get-page-content` |
 | Pages of the project in any status | `list-pages` |
 | The sitemap URLs that crawlers get | `get-sitemap` |
 | Source of one Statamic entry | `get-entry-source` |
 | A copywriting or analysis prompt of the project | `get-prompt` |
+
+## Brand and non-brand queries
+
+`search-analytics` (with the `query` dimension) and `page-queries` mark each query row with `brand` and give the brand and non-brand sums. Their `brand` input keeps all rows (`all`, the default), only the brand rows (`brand`) or only the other rows (`non_brand`). `page-opportunities` and `query-changes` split the queries the same way.
+
+- Use `non_brand` for SEO opportunity and content work. Brand queries rank well without SEO work and hide the real position of a page.
+- The brand terms are the brand names and domains of the project from the site connector, else the first label of the site domain. The output names the terms and their source. If the terms are wrong or too short, record that as a limitation.
+- The filter runs after the fetch, so the row limit counts the brand and the non-brand rows. Raise the limit when you need many non-brand rows.
 
 ## Calls that cost money
 
@@ -85,13 +96,13 @@ Use this for Research Packs, SEO Findings and the other artifacts that hold evid
 | `raw_evidence_ref` | The `raw/` path of the saved tool output. |
 | `raw_evidence_sha256` | The SHA-256 of that file. |
 | `observation_method` | The tool name and its inputs, for example `seo-analyzer MCP tool search-analytics, site example.com, dimensions query,page, 2026-11-01..2026-11-28`. |
-| `limitations` | An array of strings, one limit of the data in each. Examples from the tool descriptions: Bing query data is weekly; CrUX updates each Monday; Google autocomplete is an unofficial endpoint; ChatGPT data of `llm-mentions` is for the United States in English only; one `ai-visibility-check` is a small sample of runs. |
+| `limitations` | An array of strings, one limit of the data in each. Examples from the tool descriptions: Bing query data is weekly; CrUX updates each Monday; Google autocomplete is an unofficial endpoint; ChatGPT data of `llm-mentions` is for the United States in English only; one `ai-visibility-check` is a small sample of runs; `query-changes` and `page-opportunities` read a maximum number of query rows (see their `notes`); the brand split depends on the brand terms of the output. |
 
 A direct observation expires as current evidence after 14 days (`<suite-root>/skills/ai-search-research/references/evidence-policy.md`). Call the tool again for a current claim.
 
 ### Classification
 
-- `confirmed`: first-party measurements that a new call gives again for the same inputs. These are the Search Console tools, the Bing Webmaster Tools crawl, index, URL, sitemap, link and search performance tools, `ai-referrals`, `ai-crawler-hits`, `crux-history`, and the site connector tools (`get-page-html`, `get-page-content`, `list-pages`, `get-sitemap`, `site-audit`, `ai-readiness-check`, `content-gap`).
+- `confirmed`: first-party measurements that a new call gives again for the same inputs. These are the Search Console tools, the Bing Webmaster Tools crawl, index, URL, sitemap, link and search performance tools, `ai-referrals`, `ai-crawler-hits`, `crux-history`, and the site connector tools (`get-page-html`, `get-page-content`, `list-pages`, `get-sitemap`, `site-audit`, `ai-readiness-check`, `content-gap`), `page-opportunities` and `query-changes`. The opportunity labels of `page-opportunities` and the issues that `site-audit` marks as `heuristic` are rules of thumb: record the measured numbers as the claim, and the label as a suggestion.
 - `experimental`: samples and modelled numbers. These are AI answers (`ai-visibility-check`, `ai-visibility-report`, `llm-mentions`, the AI Overview part of `serp-snapshot`), one SERP snapshot, keyword volumes, difficulty, competitor and traffic estimates (`keyword-ideas`, `keyword-difficulty`, `find-competitors`, `competitor-keywords`, `bing-keyword-stats`, `bing-related-keywords`), `google-autocomplete`, `related-questions`, and the Lighthouse lab scores of `page-speed-insights`. Give the method, the date and the limits, and do not make them a mandatory gate.
 
 ### SEO Performance runs
