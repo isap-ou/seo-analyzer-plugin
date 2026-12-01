@@ -2,7 +2,7 @@
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "seo-analyzer",
   "displayName": "SEO Analyzer",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "The SEO Analyzer MCP server (live data of your sites from Google, Bing, Cloudflare and AI search) and a skill that turns this data into SEO evidence. Installs the SEO-AEO-GEO Ultimate skills by Oegeyilmaz9 as a dependency.",
   "author": {
     "name": "ISAPP",
