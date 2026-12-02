@@ -67,6 +67,8 @@ Ask in plain words, for example "Audit the SEO of example.com" or "Check how AI 
 
 Some tools call paid APIs: `ai-visibility-check`, `llm-mentions`, `serp-snapshot`, `related-questions`, `keyword-difficulty`, `find-competitors` and `competitor-keywords`. The `seo-analyzer-evidence` skill tells the agent to ask you before it calls them.
 
+You can also connect a [Microsoft Clarity MCP server](https://github.com/microsoft/clarity-mcp-server) for each Clarity project. Then the agent gets UX signals of pages, for example dead clicks, rage clicks and scroll depth. Before it uses Clarity data, the skill checks that the Clarity project belongs to the site. The skill keeps session recordings out of the work documents.
+
 The SEO-AEO-GEO Ultimate skills can run Python validators from their plugin folder. Claude Code and Codex can run them when Python 3.11 or later is installed. ChatGPT does not run them, so those checks stay provisional there.
 
 ## Updates
