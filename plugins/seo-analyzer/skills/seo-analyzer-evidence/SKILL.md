@@ -1,6 +1,6 @@
 ---
 name: seo-analyzer-evidence
-description: Load before the first seo-analyzer MCP tool call, also inside a lane of the seo router. Use when an SEO, AEO, GEO, keyword, AI-visibility or site-audit task needs data about a site and the seo-analyzer tools are connected. Get the site data from the seo-analyzer tools (Search Console, Bing Webmaster Tools, GA4, Cloudflare, PageSpeed and CrUX, DataForSEO, the site connector) before you ask the user for exports, crawls or screenshots. Ask before a paid call, and turn each tool result into the evidence format of the skill that uses it.
+description: Load before the first seo-analyzer MCP tool call, also inside a lane of the seo router. Use when an SEO, AEO, GEO, keyword, AI-visibility or site-audit task needs data about a site and the seo-analyzer tools are connected. Get the site data from the seo-analyzer tools (Search Console, Bing Webmaster Tools, GA4, Cloudflare, PageSpeed and CrUX, DataForSEO, the site connector) before you ask the user for exports, crawls or screenshots. Ask before a paid call, and turn each tool result into the evidence format of the skill that uses it. When a separate Microsoft Clarity MCP server is connected, first check that its project belongs to the site, then take the UX signals of pages from it.
 ---
 
 # SEO Analyzer evidence
@@ -59,6 +59,8 @@ The `seo` router screens its own 27 skills and does not list this skill. Load th
 | The sitemap URLs that crawlers get | `get-sitemap` |
 | Source of one Statamic entry | `get-entry-source` |
 | A copywriting or analysis prompt of the project | `get-prompt` |
+| UX signals of pages: dead clicks, rage clicks, quickbacks, excessive scroll, scroll depth, engagement time, JavaScript errors, sessions by channel | `query-analytics-dashboard` of a Clarity server (see "Microsoft Clarity") |
+| Examples of sessions on one page or with one issue | `list-session-recordings` of a Clarity server (see "Microsoft Clarity") |
 
 ## Brand and non-brand queries
 
@@ -67,6 +69,28 @@ The `seo` router screens its own 27 skills and does not list this skill. Load th
 - Use `non_brand` for SEO opportunity and content work. Brand queries rank well without SEO work and hide the real position of a page.
 - The brand terms are the brand names and domains of the project from the site connector, else the first label of the site domain. The output names the terms and their source. If the terms are wrong or too short, record that as a limitation.
 - The filter runs after the fetch, so the row limit counts the brand and the non-brand rows. Raise the limit when you need many non-brand rows.
+
+## Microsoft Clarity
+
+Microsoft Clarity is a separate MCP server, not a seo-analyzer tool. The user can connect one Clarity server for each Clarity project. The user picks the server name, so do not rely on it. A Clarity server has the tools `query-analytics-dashboard` and `list-session-recordings`.
+
+### Check the site first
+
+Do this check before you use any Clarity data for a site:
+
+1. If the client has no Clarity server, record the limitation "Microsoft Clarity is not connected" and continue without it. Tell the user about Clarity only when the task needs behavior data of visitors.
+2. For each Clarity server, call `query-analytics-dashboard` once with the question "Top 3 pages by sessions for the last 30 days".
+3. A server belongs to the site when the host of a returned URL equals the domain of the site from `list-sites`. Ignore a `www.` prefix on both sides. Another subdomain is another host.
+4. If no server matches, record the limitation "No Clarity project with data for <site>". Do the same when every server returns no rows or an error. Then use no Clarity data for this site.
+5. Never use the data of a server whose URLs have another host. If two servers match, ask the user which one to use.
+6. Keep the match for the rest of the task. Do not repeat the check.
+
+### Ask the dashboard
+
+- Ask about one metric in one question.
+- Give the full page URL and an explicit period, for example "Dead clicks on https://example.com/pricing for the last 7 days".
+- The tool turns the question into a query and returns that query as the field `query`. Read it. When it has another metric, period or URL than your question, record that as a limitation.
+- When a call returns an error, record it as a limitation. Do not guess the data.
 
 ## Calls that cost money
 
@@ -98,11 +122,17 @@ Use this for Research Packs, SEO Findings and the other artifacts that hold evid
 | `observation_method` | The tool name and its inputs, for example `seo-analyzer MCP tool search-analytics, site example.com, dimensions query,page, 2026-11-01..2026-11-28`. |
 | `limitations` | An array of strings, one limit of the data in each. Examples from the tool descriptions: Bing query data is weekly; CrUX updates each Monday; Google autocomplete is an unofficial endpoint; ChatGPT data of `llm-mentions` is for the United States in English only; one `ai-visibility-check` is a small sample of runs; `query-changes` and `page-opportunities` read a maximum number of query rows (see their `notes`); the brand split depends on the brand terms of the output. |
 
+For a Clarity dashboard result, use these values:
+
+- `engine` is `Microsoft Clarity`, and `surface` is `Clarity dashboard`.
+- `source_title` is `Microsoft Clarity dashboard of <site>`.
+- `observation_method` holds the Clarity server name, the tool, your question and the returned `query` text.
+
 A direct observation expires as current evidence after 14 days (`<suite-root>/skills/ai-search-research/references/evidence-policy.md`). Call the tool again for a current claim.
 
 ### Classification
 
-- `confirmed`: first-party measurements that a new call gives again for the same inputs. These are the Search Console tools, the Bing Webmaster Tools crawl, index, URL, sitemap, link and search performance tools, `ai-referrals`, `ai-crawler-hits`, `crux-history`, and the site connector tools (`get-page-html`, `get-page-content`, `list-pages`, `get-sitemap`, `site-audit`, `ai-readiness-check`, `content-gap`), `page-opportunities` and `query-changes`. The opportunity labels of `page-opportunities` and the issues that `site-audit` marks as `heuristic` are rules of thumb: record the measured numbers as the claim, and the label as a suggestion.
+- `confirmed`: first-party measurements that a new call gives again for the same inputs. These are the Search Console tools, the Bing Webmaster Tools crawl, index, URL, sitemap, link and search performance tools, `ai-referrals`, `ai-crawler-hits`, `crux-history`, and the site connector tools (`get-page-html`, `get-page-content`, `list-pages`, `get-sitemap`, `site-audit`, `ai-readiness-check`, `content-gap`), `page-opportunities` and `query-changes`, and the Clarity dashboard results. The opportunity labels of `page-opportunities` and the issues that `site-audit` marks as `heuristic` are rules of thumb: record the measured numbers as the claim, and the label as a suggestion.
 - `experimental`: samples and modelled numbers. These are AI answers (`ai-visibility-check`, `ai-visibility-report`, `llm-mentions`, the AI Overview part of `serp-snapshot`), one SERP snapshot, keyword volumes, difficulty, competitor and traffic estimates (`keyword-ideas`, `keyword-difficulty`, `find-competitors`, `competitor-keywords`, `bing-keyword-stats`, `bing-related-keywords`), `google-autocomplete`, `related-questions`, and the Lighthouse lab scores of `page-speed-insights`. Give the method, the date and the limits, and do not make them a mandatory gate.
 
 ### SEO Performance runs
@@ -120,3 +150,4 @@ A tool result replaces a user CSV export. Skip `scripts/import_seo_exports.py` f
 - The tools read data. They do not change the site. A change to the site goes through the owner of the site.
 - Do not present search or AI-answer data as a guarantee of rankings, citations or traffic.
 - Keep personal data out of the work documents. The tools return aggregated data. Do not add user-level data from other sources.
+- Clarity session recordings hold data of single visitors, for example the texts of their clicks. They are not evidence records. Do not save them under `raw/` or put them in work documents. Give recording links and timelines to the user only in the chat.
