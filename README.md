@@ -2,7 +2,7 @@
 
 A plugin marketplace for Claude and for OpenAI Codex and ChatGPT. The marketplace `isapp` lists two plugins:
 
-- **SEO Analyzer** (`seo-analyzer`, ours). It connects the SEO Analyzer MCP server (`https://seo.isap.dev/mcp`). The server reads live data of your sites from Google Search Console, Bing Webmaster Tools, Google Analytics 4, Cloudflare, PageSpeed Insights and CrUX, DataForSEO and AI search engines. The plugin also has one skill, `seo-analyzer-evidence`. That skill tells the agent to take site data from the SEO Analyzer tools and to record the data as evidence.
+- **SEO Analyzer** (`seo-analyzer`, ours). It connects the SEO Analyzer MCP server (`https://seo.isap.dev/mcp`). The server reads live data of your sites from Google Search Console, Bing Webmaster Tools, Google Analytics 4, Google Ads, Cloudflare, PageSpeed Insights and CrUX, DataForSEO and AI search engines. The plugin also has one skill, `seo-analyzer-evidence`. That skill tells the agent to take site data from the SEO Analyzer tools and to record the data as evidence.
 - **SEO-AEO-GEO Ultimate** (`seo-aeo-geo-ultimate`, by [Oegeyilmaz9](https://github.com/oegeyilmaz9)). It has 27 SEO, AEO, GEO and AI-search skills. This repo does not hold a copy of these skills. The marketplace entry points to [the author's repository](https://github.com/oegeyilmaz9/seo-aeo-geo-ultimate) at tag `v3.3.1`, and the client downloads the plugin from there.
 
 You need an account in [SEO Analyzer](https://seo.isap.dev). After the install, you sign in once with OAuth. The client then gets only the sites that your account can access.
