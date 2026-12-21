@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "seo-analyzer-ads": {
+      "type": "http",
+      "url": "https://seo.isap.dev/mcp/ads"
+    }
+  }
+}
