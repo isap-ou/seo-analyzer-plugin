@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "ads",
+  "displayName": "SEO Analyzer Ads",
+  "version": "1.0.0",
+  "description": "The SEO Analyzer Ads MCP server (read and change the Google Ads accounts that you manage) and a skill for safe Google Ads work. Installs the paid-media skills by Digital Department as a dependency.",
+  "author": {
+    "name": "ISAPP",
+    "email": "contact@isapp.be",
+    "url": "https://isapp.be"
+  },
+  "homepage": "https://github.com/isap-ou/seo-analyzer-plugin#readme",
+  "repository": "https://github.com/isap-ou/seo-analyzer-plugin",
+  "privacyPolicyUrl": "https://seo.isap.dev/privacy",
+  "license": "Apache-2.0",
+  "keywords": ["google-ads", "ppc", "paid-search", "ads", "mcp"],
+  "dependencies": ["paid-media"]
+}

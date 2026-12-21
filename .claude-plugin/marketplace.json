@@ -6,12 +6,18 @@
     "email": "contact@isapp.be",
     "url": "https://isapp.be"
   },
-  "description": "Plugins of ISAPP for SEO, AEO and GEO work.",
+  "description": "Plugins of ISAPP for SEO, AEO, GEO and ads work.",
   "plugins": [
     {
       "name": "seo-analyzer",
       "source": "./plugins/seo-analyzer",
       "description": "The SEO Analyzer MCP server and a skill that turns its site data into SEO evidence. Installs the SEO-AEO-GEO Ultimate plugin as a dependency.",
+      "category": "productivity"
+    },
+    {
+      "name": "ads",
+      "source": "./plugins/ads",
+      "description": "The SEO Analyzer Ads MCP server (read and change the Google Ads accounts that you manage) and a skill for safe Google Ads work. Installs the paid-media skills by Digital Department as a dependency.",
       "category": "productivity"
     },
     {
@@ -31,6 +37,36 @@
       "homepage": "https://github.com/oegeyilmaz9/seo-aeo-geo-ultimate#readme",
       "license": "Apache-2.0",
       "category": "productivity"
+    },
+    {
+      "name": "paid-media",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/dgtldept/claude-marketing.git",
+        "path": "skills",
+        "ref": "v1.9.1",
+        "sha": "eda04b5b19f3631df1660345aa24ff49dd709651"
+      },
+      "displayName": "Paid Media",
+      "description": "Paid media skills by Digital Department: scored Google, Meta and Microsoft Ads audits, LinkedIn and TikTok Ads, cross-platform audits, wasted spend and account structure. Fetched from the author's repository.",
+      "author": {
+        "name": "Digital Department",
+        "url": "https://github.com/dgtldept"
+      },
+      "homepage": "https://github.com/dgtldept/claude-marketing#readme",
+      "license": "MIT",
+      "category": "productivity",
+      "skills": [
+        "./account-structure-review",
+        "./competitor-ads-analyst",
+        "./cross-platform-audit",
+        "./facebook-ads",
+        "./google-ads",
+        "./linkedin-ads",
+        "./microsoft-ads",
+        "./tiktok-ads",
+        "./wasted-spend-finder"
+      ]
     }
   ]
 }

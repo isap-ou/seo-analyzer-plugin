@@ -1,0 +1,4 @@
+interface:
+  display_name: "Google Ads manager"
+  short_description: "Read, check and change Google Ads safely"
+  default_prompt: "Use $google-ads-manager to audit my Google Ads account with the google-ads tools and propose changes. Check each change with Google and ask me before you apply it."

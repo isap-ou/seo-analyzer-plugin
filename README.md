@@ -1,9 +1,11 @@
 # SEO Analyzer plugin
 
-A plugin marketplace for Claude and for OpenAI Codex and ChatGPT. The marketplace `isapp` lists two plugins:
+A plugin marketplace for Claude and for OpenAI Codex and ChatGPT. The marketplace `isapp` lists four plugins:
 
 - **SEO Analyzer** (`seo-analyzer`, ours). It connects the SEO Analyzer MCP server (`https://seo.isap.dev/mcp`). The server reads live data of your sites from Google Search Console, Bing Webmaster Tools, Google Analytics 4, Google Ads, Cloudflare, PageSpeed Insights and CrUX, DataForSEO and AI search engines. The plugin also has one skill, `seo-analyzer-evidence`. That skill tells the agent to take site data from the SEO Analyzer tools and to record the data as evidence.
 - **SEO-AEO-GEO Ultimate** (`seo-aeo-geo-ultimate`, by [Oegeyilmaz9](https://github.com/oegeyilmaz9)). It has 27 SEO, AEO, GEO and AI-search skills. This repo does not hold a copy of these skills. The marketplace entry points to [the author's repository](https://github.com/oegeyilmaz9/seo-aeo-geo-ultimate) at tag `v3.3.1`, and the client downloads the plugin from there.
+- **SEO Analyzer Ads** (`ads`, ours). It connects the SEO Analyzer Ads MCP server (`https://seo.isap.dev/mcp/ads`). The server reads and changes the Google Ads accounts that you manage: campaigns, ad groups, keywords, negative keywords, budgets, bids, responsive search ads and assets. The plugin also has one skill, `google-ads-manager`. See [The Ads plugin](#the-ads-plugin).
+- **Paid Media** (`paid-media`, by [Digital Department](https://github.com/dgtldept)). It has 9 paid media skills: audits of Google, Meta, Microsoft, LinkedIn and TikTok Ads, wasted spend and account structure. This repo does not hold a copy of these skills. The marketplace entry points to the `skills` folder of [the author's repository](https://github.com/dgtldept/claude-marketing) at tag `v1.9.1` and lists only these 9 skills.
 
 You need an account in [SEO Analyzer](https://seo.isap.dev). After the install, you sign in once with OAuth. The client then gets only the sites that your account can access.
 
@@ -102,6 +104,20 @@ The workflow then commits the change to `main` as "Pin seo-aeo-geo-ultimate to v
 
 The bot does not read the release notes. After a bot commit, check that `seo-analyzer-evidence` still matches the skills and schemas of the new version. To test the script, run it on a checkout: `.github/scripts/bump-upstream.sh .` (needs `gh` and `jq`).
 
+## The Ads plugin
+
+The Ads server is available only to the accounts that ISAPP turns it on for. Today these are the ISAPP admins. Each change runs first as a Google check and changes nothing. The agent shows you the change and applies it only after your yes. A change can spend money.
+
+In Claude Code, add the marketplace (see [Install](#install)), then run:
+
+```bash
+claude plugin install ads@isapp
+```
+
+`ads` declares `paid-media` as a dependency, so this one install adds both plugins. Then run `/mcp`, select `plugin:ads:seo-analyzer-ads` and sign in.
+
+In Codex, run `codex plugin add ads@isapp`. The Codex marketplace does not list `paid-media`: its author's repository has no Codex plugin manifest.
+
 ## Privacy and terms
 
 - Privacy policy: https://seo.isap.dev/privacy
@@ -109,4 +125,4 @@ The bot does not read the release notes. After a bot commit, check that `seo-ana
 
 ## License
 
-Apache License 2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE). This license covers the files in this repository. SEO-AEO-GEO Ultimate has its own license and notice in [its repository](https://github.com/oegeyilmaz9/seo-aeo-geo-ultimate).
+Apache License 2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE). This license covers the files in this repository. SEO-AEO-GEO Ultimate has its own license and notice in [its repository](https://github.com/oegeyilmaz9/seo-aeo-geo-ultimate). Paid Media has the MIT license of [its repository](https://github.com/dgtldept/claude-marketing).
