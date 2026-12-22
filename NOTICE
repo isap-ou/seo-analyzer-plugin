@@ -10,3 +10,13 @@ The marketplace files also list the Paid Media skills by Digital Department
 (https://github.com/dgtldept/claude-marketing, MIT license). They only point to
 the author's repository at tag v1.9.1. This repository does not copy or change
 these skills. They keep their own license.
+
+The marketplace file for Claude also lists the Humanizer plugin by blader
+(https://github.com/blader/humanizer). It only points to the author's
+repository. This repository does not copy or change that plugin. It keeps its
+own license (MIT).
+
+The SEO Duo bridge (plugins/seo-duo/bridge/dist/server.mjs) is a bundle. It
+contains the MCP TypeScript SDK, zod and their dependencies, each under its
+own license (MIT, ISC or BSD-3-Clause). Their license texts are in
+plugins/seo-duo/bridge/dist/THIRD_PARTY_LICENSES.txt, and in the .mcpb file.

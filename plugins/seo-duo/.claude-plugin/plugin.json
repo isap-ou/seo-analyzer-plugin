@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "seo-duo",
+  "displayName": "SEO Duo",
+  "version": "1.0.0",
+  "description": "Optional, for users with Claude and a ChatGPT plan with Codex. Claude and Codex each get the site data from SEO Analyzer, work independently, critique each other in up to two rounds and give one final answer. For SEO analysis and for content. Installs SEO Analyzer and Humanizer as dependencies.",
+  "author": {
+    "name": "ISAPP",
+    "email": "contact@isapp.be",
+    "url": "https://isapp.be"
+  },
+  "homepage": "https://github.com/isap-ou/seo-analyzer-plugin#optional-seo-duo-claude--codex",
+  "repository": "https://github.com/isap-ou/seo-analyzer-plugin",
+  "privacyPolicyUrl": "https://seo.isap.dev/privacy",
+  "license": "Apache-2.0",
+  "keywords": ["seo", "aeo", "geo", "content", "codex", "second-opinion", "mcp"],
+  "dependencies": ["seo-analyzer", "humanizer"]
+}

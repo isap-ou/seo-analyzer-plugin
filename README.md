@@ -8,6 +8,7 @@ The marketplace `isapp` of ISAPP. It adds the SEO Analyzer tools and skills to C
 - [Install in the Claude chat](#install-in-the-claude-chat) (claude.ai, and the chat of the Claude apps)
 - [Install in Codex](#install-in-codex)
 - [Install in ChatGPT](#install-in-chatgpt)
+- [Optional: SEO Duo (Claude + Codex)](#optional-seo-duo-claude--codex)
 - [Use](#use)
 - [Update](#update)
 - [Problems](#problems)
@@ -15,7 +16,7 @@ The marketplace `isapp` of ISAPP. It adds the SEO Analyzer tools and skills to C
 
 ## What you can install
 
-You install one of two plugins. Each brings a second plugin with it.
+You install one of two plugins. Each brings a second plugin with it. Users who have Claude and Codex can add the optional plugin **SEO Duo** (see [Optional: SEO Duo](#optional-seo-duo-claude--codex)).
 
 | Plugin | For | Brings with it | MCP server |
 |---|---|---|---|
@@ -127,6 +128,55 @@ For Business, Enterprise and Edu workspaces. A workspace admin adds the plugins:
 
 Each member then installs both plugins and signs in to the `seo-analyzer` server.
 
+## Optional: SEO Duo (Claude + Codex)
+
+SEO Duo (`seo-duo`) is for users who have Claude **and** a ChatGPT plan with Codex. The other plugins work without it.
+
+With SEO Duo, Claude and Codex do the same task independently and at the same time. Each model gets its own data from SEO Analyzer. Then each model critiques the other, at most two rounds, and Claude gives one final answer. The answer keeps only the claims with evidence and shows the disagreements that are still open. SEO Duo works for SEO, AEO and GEO analysis and for content: the two models write independent briefs, Claude writes one draft, Codex checks it, and the [Humanizer](https://github.com/blader/humanizer) skill by blader edits the final text.
+
+How it works: a small local MCP server (the SEO Duo bridge) runs `codex exec` on your computer. It uses your ChatGPT plan, not an API key. Codex runs in a read-only sandbox, without the shell tool, apps and web search. The bridge does not load your Codex config, so the other MCP servers and apps of your Codex are not available in SEO Duo. The bridge gives Codex its own `seo-analyzer` connection with the read tools of SEO Analyzer only. The tools that change settings in SEO Analyzer are never available to Codex. Codex still loads your personal `AGENTS.md`; the bridge tells it to ignore those rules.
+
+### Requirements
+
+- The Codex CLI, signed in with your ChatGPT account (`codex login status` shows "Logged in using ChatGPT"). The bridge reads the sign-in from the default place, `~/.codex/auth.json`. It does not find a sign-in that `cli_auth_credentials_store` keeps in the keychain.
+- SEO Analyzer in Codex too (see [Install in Codex](#install-in-codex)), and signed in. The bridge uses this sign-in:
+
+  ```bash
+  codex mcp login seo-analyzer
+  ```
+
+- macOS.
+
+### Paid tools
+
+At the start of each run, Claude asks you once which paid SEO Analyzer tools the run can use: `ai-visibility-check`, `llm-mentions`, `serp-snapshot`, `related-questions`, `keyword-difficulty`, `find-competitors` and `competitor-keywords`. The answer is the rule for both models in that run. Codex does not see the paid tools that you did not allow. There are no more questions about cost in the run and no cost report.
+
+### Install SEO Duo in Claude Code
+
+1. Add or update the marketplace (see [Install in Claude Code](#install-in-claude-code), step 1).
+2. Install the plugin:
+
+   ```bash
+   claude plugin install seo-duo@isapp
+   ```
+
+3. Sign in to `plugin:seo-analyzer:seo-analyzer` with `/mcp`, if you did not do it before.
+
+The install command also installs SEO Analyzer, SEO-AEO-GEO Ultimate and Humanizer. Claude Code needs Node.js 20 or later to start the bridge.
+
+### Install SEO Duo in the chat of Claude Desktop
+
+1. Download `seo-duo-<version>.mcpb` from the [releases](https://github.com/isap-ou/seo-analyzer-plugin/releases) of this repository. Open it with Claude Desktop, or install it in **Settings > Extensions**. Claude Desktop has its own Node.js, so you do not install Node.js. To build the file yourself, run `npm ci && npm run pack` in `plugins/seo-duo/bridge` (needs Node.js 20 or later).
+2. If Codex is not in `~/.local/bin`, `/opt/homebrew/bin` or `/usr/local/bin`, set the path of `codex` in the settings of the extension. Run `which codex` in a terminal to find it.
+3. Install and connect SEO Analyzer (see [Install in the Claude chat](#install-in-the-claude-chat)).
+4. In **Customize > Plugins**, install **SEO Duo** from the same marketplace. It gives Claude the SEO Duo skill. Also install **Humanizer** if it is not there.
+
+If Claude shows the SEO Duo tools (`codex_start`, `codex_continue`, `codex_result`) twice, keep the extension and turn off the tools of the plugin.
+
+### Use SEO Duo
+
+Ask for it by name, for example "Use SEO Duo and audit the SEO of example.com" or "Use SEO Duo and write an article about … for example.com".
+
 ## Use
 
 ### SEO Analyzer
@@ -149,7 +199,7 @@ Ask in plain words, for example "Find the wasted spend in account 123-456-7890" 
 
 ## Update
 
-The marketplace pins SEO-AEO-GEO Ultimate and Paid Media to one release of their authors. Your client gets new plugins and new versions only when it updates the marketplace.
+The marketplace pins SEO-AEO-GEO Ultimate, Paid Media and Humanizer to one release of their authors. Your client gets new plugins and new versions only when it updates the marketplace.
 
 - **Claude Code**: auto-update is off by default for this marketplace. Turn it on in `/plugin` > **Marketplaces** > `isapp`, or update by hand:
 
@@ -165,6 +215,7 @@ The marketplace pins SEO-AEO-GEO Ultimate and Paid Media to one release of their
 
 - **Claude chat**: in **Customize > Plugins**, select **Check for updates** for the marketplace, or turn on **Sync automatically**.
 - **Codex**: run `codex plugin marketplace upgrade isapp`.
+- **SEO Duo**: in Claude Code, run `claude plugin update seo-duo@isapp`. In Claude Desktop, also install the `.mcpb` file of the new version.
 
 ## Problems
 
@@ -206,11 +257,19 @@ The workflow then commits the change to `main` as "Pin seo-aeo-geo-ultimate to v
 
 The bot does not read the release notes. After a bot commit, check that `seo-analyzer-evidence` still matches the skills and schemas of the new version. To test the script, run it on a checkout: `.github/scripts/bump-upstream.sh .` (needs `gh` and `jq`).
 
+### Release SEO Duo
+
+- When SEO Analyzer gets a new read tool, add it to [`plugins/seo-duo/bridge/src/tools.mjs`](plugins/seo-duo/bridge/src/tools.mjs) and release SEO Duo. Until then, Codex does not see the new tool in SEO Duo.
+- The Humanizer pin does not move by itself. Change its `ref` and `sha` in `.claude-plugin/marketplace.json` by hand.
+- Set the same version in `plugins/seo-duo/.claude-plugin/plugin.json`, `plugins/seo-duo/mcpb/manifest.json` and `plugins/seo-duo/bridge/package.json`.
+- Run `npm ci && npm run pack` in `plugins/seo-duo/bridge` on the merged `main`. Create a GitHub release with the tag `seo-duo-vX.Y.Z` and add the new `.mcpb` file to it.
+
 ## Privacy and terms
 
+- With SEO Duo, Codex sends the task, the SEO Analyzer data that it reads and the texts of Claude to OpenAI, under your ChatGPT plan and its terms. Codex also keeps its session files on your computer.
 - Privacy policy: https://seo.isap.dev/privacy
 - Terms of service: https://seo.isap.dev/terms
 
 ## License
 
-Apache License 2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE). This license covers the files in this repository. SEO-AEO-GEO Ultimate has its own license and notice in [its repository](https://github.com/oegeyilmaz9/seo-aeo-geo-ultimate). Paid Media has the MIT license of [its repository](https://github.com/dgtldept/claude-marketing).
+Apache License 2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE). This license covers the files in this repository. SEO-AEO-GEO Ultimate has its own license and notice in [its repository](https://github.com/oegeyilmaz9/seo-aeo-geo-ultimate). Paid Media has the MIT license of [its repository](https://github.com/dgtldept/claude-marketing). Humanizer has the MIT license of [its repository](https://github.com/blader/humanizer). The SEO Duo bridge bundle contains third-party packages; their licenses are in [`THIRD_PARTY_LICENSES.txt`](plugins/seo-duo/bridge/dist/THIRD_PARTY_LICENSES.txt).
