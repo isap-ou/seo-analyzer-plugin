@@ -1,0 +1,53 @@
+{
+  "$schema": "../bridge/node_modules/@anthropic-ai/mcpb/dist/mcpb-manifest-v0.3.schema.json",
+  "manifest_version": "0.3",
+  "name": "seo-duo",
+  "display_name": "SEO Duo (Claude + Codex)",
+  "version": "1.0.0",
+  "description": "A second, independent SEO opinion from Codex for Claude. Codex reads the site data itself from SEO Analyzer.",
+  "long_description": "SEO Duo is optional. It is for users with Claude and a ChatGPT plan with Codex. The extension runs the Codex CLI on this computer in a read-only sandbox, without the shell tool, apps and web search, and without the other MCP servers of your Codex config. Codex reads the site data itself through its own SEO Analyzer connection and sees only the read tools of SEO Analyzer and the paid tools that you allow for a run. Install the SEO Duo plugin too: its skill tells Claude how to run the independent work, the critique rounds and the final answer.",
+  "author": {
+    "name": "ISAPP",
+    "email": "contact@isapp.be",
+    "url": "https://isapp.be"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/isap-ou/seo-analyzer-plugin"
+  },
+  "homepage": "https://github.com/isap-ou/seo-analyzer-plugin#optional-seo-duo-claude--codex",
+  "license": "Apache-2.0",
+  "keywords": ["seo", "codex", "second-opinion"],
+  "privacy_policies": ["https://seo.isap.dev/privacy"],
+  "server": {
+    "type": "node",
+    "entry_point": "server/server.mjs",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/server/server.mjs"],
+      "env": {
+        "SEO_DUO_CODEX_BIN": "${user_config.codex_path}"
+      }
+    }
+  },
+  "tools": [
+    { "name": "codex_start", "description": "Start an independent Codex analysis." },
+    { "name": "codex_continue", "description": "Send the next round to the same Codex thread." },
+    { "name": "codex_result", "description": "Get the status or the result of a Codex job." }
+  ],
+  "user_config": {
+    "codex_path": {
+      "type": "file",
+      "title": "Path of the codex program (optional)",
+      "description": "Leave empty when Codex is in ~/.local/bin, /opt/homebrew/bin or /usr/local/bin. Otherwise select the codex program. Run \"which codex\" in a terminal to find it.",
+      "required": false,
+      "default": ""
+    }
+  },
+  "compatibility": {
+    "platforms": ["darwin"],
+    "runtimes": {
+      "node": ">=20.0.0"
+    }
+  }
+}

@@ -1,0 +1,46 @@
+name: SEO Duo bridge
+
+# Tests the SEO Duo bridge, checks that dist/server.mjs is the build of src/ and validates the .mcpb manifest.
+# See docs/specs/seo-duo.md (FR-8).
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "plugins/seo-duo/**"
+      - ".github/workflows/seo-duo-bridge.yml"
+  pull_request:
+    paths:
+      - "plugins/seo-duo/**"
+      - ".github/workflows/seo-duo-bridge.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  bridge:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: plugins/seo-duo/bridge
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: plugins/seo-duo/bridge/package-lock.json
+
+      - run: npm ci
+
+      - run: npm test
+
+      - name: dist/ is committed and is the build of src/
+        run: |
+          git ls-files --error-unmatch dist/server.mjs dist/THIRD_PARTY_LICENSES.txt
+          npm run build
+          git diff --exit-code -- dist/server.mjs dist/THIRD_PARTY_LICENSES.txt
+
+      # Checks that the three versions are the same, validates the manifest and builds the .mcpb file.
+      - run: npm run pack

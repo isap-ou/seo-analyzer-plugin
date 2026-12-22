@@ -21,6 +21,12 @@
       "category": "productivity"
     },
     {
+      "name": "seo-duo",
+      "source": "./plugins/seo-duo",
+      "description": "Optional, for users with Claude and Codex: Claude and Codex analyse a site or plan content independently, critique each other in up to two rounds and give one final answer. Installs SEO Analyzer and Humanizer as dependencies.",
+      "category": "productivity"
+    },
+    {
       "name": "seo-aeo-geo-ultimate",
       "source": {
         "source": "github",
@@ -67,6 +73,24 @@
         "./tiktok-ads",
         "./wasted-spend-finder"
       ]
+    },
+    {
+      "name": "humanizer",
+      "source": {
+        "source": "github",
+        "repo": "blader/humanizer",
+        "ref": "v5.0.0",
+        "sha": "a7d8ee075f06e624024beac0d4485b179a5e16ab"
+      },
+      "displayName": "Humanizer",
+      "description": "Humanizer by blader: rewrites AI-sounding text so it reads like the writer, without a change to what it says. Fetched from the author's repository.",
+      "author": {
+        "name": "blader",
+        "url": "https://github.com/blader"
+      },
+      "homepage": "https://github.com/blader/humanizer#readme",
+      "license": "MIT",
+      "category": "productivity"
     }
   ]
 }
