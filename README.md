@@ -1,61 +1,125 @@
-# SEO Analyzer plugin
+# SEO Analyzer plugins
 
-A plugin marketplace for Claude and for OpenAI Codex and ChatGPT. The marketplace `isapp` lists four plugins:
+The marketplace `isapp` of ISAPP. It adds the SEO Analyzer tools and skills to Claude, Codex and ChatGPT.
 
-- **SEO Analyzer** (`seo-analyzer`, ours). It connects the SEO Analyzer MCP server (`https://seo.isap.dev/mcp`). The server reads live data of your sites from Google Search Console, Bing Webmaster Tools, Google Analytics 4, Google Ads, Cloudflare, PageSpeed Insights and CrUX, DataForSEO and AI search engines. The plugin also has one skill, `seo-analyzer-evidence`. That skill tells the agent to take site data from the SEO Analyzer tools and to record the data as evidence.
-- **SEO-AEO-GEO Ultimate** (`seo-aeo-geo-ultimate`, by [Oegeyilmaz9](https://github.com/oegeyilmaz9)). It has 27 SEO, AEO, GEO and AI-search skills. This repo does not hold a copy of these skills. The marketplace entry points to [the author's repository](https://github.com/oegeyilmaz9/seo-aeo-geo-ultimate) at tag `v3.3.1`, and the client downloads the plugin from there.
-- **SEO Analyzer Ads** (`ads`, ours). It connects the SEO Analyzer Ads MCP server (`https://seo.isap.dev/mcp/ads`). The server reads and changes the Google Ads accounts that you manage: campaigns, ad groups, keywords, negative keywords, budgets, bids, responsive search ads and assets. The plugin also has one skill, `google-ads-manager`. See [The Ads plugin](#the-ads-plugin).
-- **Paid Media** (`paid-media`, by [Digital Department](https://github.com/dgtldept)). It has 9 paid media skills: audits of Google, Meta, Microsoft, LinkedIn and TikTok Ads, wasted spend and account structure. This repo does not hold a copy of these skills. The marketplace entry points to the `skills` folder of [the author's repository](https://github.com/dgtldept/claude-marketing) at tag `v1.9.1` and lists only these 9 skills.
+- [What you can install](#what-you-can-install)
+- [Before you start](#before-you-start)
+- [Install in Claude Code](#install-in-claude-code) (terminal, and the **Code** tab of the Claude apps)
+- [Install in the Claude chat](#install-in-the-claude-chat) (claude.ai, and the chat of the Claude apps)
+- [Install in Codex](#install-in-codex)
+- [Install in ChatGPT](#install-in-chatgpt)
+- [Use](#use)
+- [Update](#update)
+- [Problems](#problems)
+- [For maintainers](#for-maintainers)
 
-You need an account in [SEO Analyzer](https://seo.isap.dev). After the install, you sign in once with OAuth. The client then gets only the sites that your account can access.
+## What you can install
 
-## Install
+You install one of two plugins. Each brings a second plugin with it.
 
-### Claude Code
+| Plugin | For | Brings with it | MCP server |
+|---|---|---|---|
+| **SEO Analyzer** (`seo-analyzer`) | Everyone with an SEO Analyzer account. SEO, AEO and GEO work on your sites. | **SEO-AEO-GEO Ultimate** (`seo-aeo-geo-ultimate`) | `https://seo.isap.dev/mcp` |
+| **SEO Analyzer Ads** (`ads`) | ISAPP admins only. Read and change the Google Ads accounts that you manage. | **Paid Media** (`paid-media`) | `https://seo.isap.dev/mcp/ads` |
 
-In a terminal, run:
+What each plugin holds:
 
-```bash
-claude plugin marketplace add isap-ou/seo-analyzer-plugin
-```
+- **SEO Analyzer** (ours): the SEO Analyzer MCP server and the skill `seo-analyzer-evidence`. The server reads live data of your sites from Google Search Console, Bing Webmaster Tools, Google Analytics 4, Google Ads, Cloudflare, PageSpeed Insights and CrUX, DataForSEO and AI search engines. The skill tells the agent to take site data from these tools and to record the data as evidence.
+- **SEO-AEO-GEO Ultimate** (by [Oegeyilmaz9](https://github.com/oegeyilmaz9)): 27 SEO, AEO, GEO and AI-search skills. The client downloads them from [the author's repository](https://github.com/oegeyilmaz9/seo-aeo-geo-ultimate), tag `v3.3.1`. This repo holds no copy.
+- **SEO Analyzer Ads** (ours): the SEO Analyzer Ads MCP server and the skill `google-ads-manager`. The server reads and changes campaigns, ad groups, keywords, negative keywords, budgets, bids, responsive search ads and assets.
+- **Paid Media** (by [Digital Department](https://github.com/dgtldept)): 9 paid media skills, for example audits of Google, Meta, Microsoft, LinkedIn and TikTok Ads, wasted spend and account structure. The client downloads them from the `skills` folder of [the author's repository](https://github.com/dgtldept/claude-marketing), tag `v1.9.1`. This repo holds no copy.
 
-```bash
-claude plugin install seo-analyzer@isapp
-```
+## Before you start
 
-`seo-analyzer` declares `seo-aeo-geo-ultimate` as a dependency, so this one install adds both plugins.
+- **SEO Analyzer**: you need an account in [SEO Analyzer](https://seo.isap.dev). After the install, you sign in once with OAuth. The agent then sees only the sites that your account can access.
+- **SEO Analyzer Ads**: you need an ISAPP admin account. An ISAPP admin turns on these switches in the admin panel of SEO Analyzer:
+  - **Ads: Google Ads tools**: the read tools. Without it, the Ads server gives no tools.
+  - **Ads: Google Ads change tools**: the change tools. A change can spend money.
 
-Then run `/mcp` in Claude Code, select `plugin:seo-analyzer:seo-analyzer` and sign in.
+## Install in Claude Code
 
-### Claude (claude.ai and the Claude apps)
+This covers the `claude` command in a terminal and the **Code** tab of the Claude apps. Both use the same plugins.
 
-1. Open **Customize > Plugins** and add the marketplace `isap-ou/seo-analyzer-plugin` from GitHub.
-2. Install **SEO Analyzer** and **SEO-AEO-GEO Ultimate**.
-3. On the **Connectors** tab of SEO Analyzer, connect `seo-analyzer` and sign in.
+1. Add the marketplace:
 
-### Codex
+   ```bash
+   claude plugin marketplace add isap-ou/seo-analyzer-plugin
+   ```
 
-```bash
-codex plugin marketplace add isap-ou/seo-analyzer-plugin
-```
+   Did you add it before? Then update it instead. Without the update, Claude Code does not see new plugins:
 
-```bash
-codex plugin add seo-analyzer@isapp
-```
+   ```bash
+   claude plugin marketplace update isapp
+   ```
 
-```bash
-codex plugin add seo-aeo-geo-ultimate@isapp
-```
+2. Install the plugin that you need:
 
-Codex has no plugin dependencies, so you add both plugins. Then sign in to the server:
+   ```bash
+   claude plugin install seo-analyzer@isapp
+   ```
 
-```bash
-codex mcp login seo-analyzer
-```
+   ```bash
+   claude plugin install ads@isapp
+   ```
 
-### ChatGPT (Business, Enterprise and Edu workspaces)
+   Each install also adds the plugin that it brings (see the table above).
 
-A workspace admin adds the plugins:
+3. Sign in: run `/mcp` in a Claude Code session, then select the server and sign in:
+   - SEO Analyzer: `plugin:seo-analyzer:seo-analyzer`
+   - SEO Analyzer Ads: `plugin:ads:seo-analyzer-ads`
+
+## Install in the Claude chat
+
+This covers claude.ai and the chat of the Claude apps (not the **Code** tab).
+
+1. Open **Customize > Plugins**. Add the marketplace `isap-ou/seo-analyzer-plugin` from GitHub. Is it there already? Then select **Check for updates** for it.
+2. Install the plugins that you need:
+   - SEO Analyzer: **SEO Analyzer** and **SEO-AEO-GEO Ultimate**.
+   - SEO Analyzer Ads: **SEO Analyzer Ads** and **Paid Media**.
+3. On the **Connectors** tab of each installed plugin, connect its server and sign in: `seo-analyzer` or `seo-analyzer-ads`.
+
+## Install in Codex
+
+Codex does not install a second plugin by itself. Add each plugin that you need.
+
+1. Add the marketplace:
+
+   ```bash
+   codex plugin marketplace add isap-ou/seo-analyzer-plugin
+   ```
+
+2. Add the plugins:
+   - SEO Analyzer:
+
+     ```bash
+     codex plugin add seo-analyzer@isapp
+     ```
+
+     ```bash
+     codex plugin add seo-aeo-geo-ultimate@isapp
+     ```
+
+   - SEO Analyzer Ads:
+
+     ```bash
+     codex plugin add ads@isapp
+     ```
+
+     Codex does not get **Paid Media**: its author's repository has no Codex plugin manifest.
+
+3. Sign in to each server that you added:
+
+   ```bash
+   codex mcp login seo-analyzer
+   ```
+
+   ```bash
+   codex mcp login seo-analyzer-ads
+   ```
+
+## Install in ChatGPT
+
+For Business, Enterprise and Edu workspaces. A workspace admin adds the plugins:
 
 1. Open **Admin > Plugins > Add > Import marketplace**.
 2. Enter `https://github.com/isap-ou/seo-analyzer-plugin`.
@@ -65,17 +129,27 @@ Each member then installs both plugins and signs in to the `seo-analyzer` server
 
 ## Use
 
-Ask in plain words, for example "Audit the SEO of example.com" or "Check how AI search engines mention our brand". The `seo` skill of SEO-AEO-GEO Ultimate selects its 27 skills. The agent loads `seo-analyzer-evidence` on its own when a task needs site data. To be sure, name it: "Use seo-analyzer-evidence and audit the SEO of example.com".
+### SEO Analyzer
 
-Some tools call paid APIs: `ai-visibility-check`, `llm-mentions`, `serp-snapshot`, `related-questions`, `keyword-difficulty`, `find-competitors` and `competitor-keywords`. The `seo-analyzer-evidence` skill tells the agent to ask you before it calls them.
+Ask in plain words, for example "Audit the SEO of example.com" or "Check how AI search engines mention our brand".
 
-You can also connect a [Microsoft Clarity MCP server](https://github.com/microsoft/clarity-mcp-server) for each Clarity project. Then the agent gets UX signals of pages, for example dead clicks, rage clicks and scroll depth. Before it uses Clarity data, the skill checks that the Clarity project belongs to the site. The skill keeps session recordings out of the work documents.
+- The `seo` skill of SEO-AEO-GEO Ultimate picks the right skills of its 27.
+- The agent loads `seo-analyzer-evidence` by itself when a task needs site data. To be sure, name it: "Use seo-analyzer-evidence and audit the SEO of example.com".
+- Some tools call paid APIs: `ai-visibility-check`, `llm-mentions`, `serp-snapshot`, `related-questions`, `keyword-difficulty`, `find-competitors` and `competitor-keywords`. The agent asks you before it calls them.
+- Optional: connect a [Microsoft Clarity MCP server](https://github.com/microsoft/clarity-mcp-server) for each Clarity project. The agent then gets UX signals of pages, for example dead clicks, rage clicks and scroll depth. It first checks that the Clarity project belongs to the site. It keeps session recordings out of the work documents.
+- The SEO-AEO-GEO Ultimate skills can run Python validators. Claude Code and Codex run them when Python 3.11 or later is installed. ChatGPT does not run them, so those checks stay provisional there.
 
-The SEO-AEO-GEO Ultimate skills can run Python validators from their plugin folder. Claude Code and Codex can run them when Python 3.11 or later is installed. ChatGPT does not run them, so those checks stay provisional there.
+### SEO Analyzer Ads
 
-## Updates
+Ask in plain words, for example "Find the wasted spend in account 123-456-7890" or "Add these negative keywords".
 
-The marketplace pins SEO-AEO-GEO Ultimate to one release of the author. A bot moves the pin when the author publishes a new release (see below). Your client gets the new version only when it updates the marketplace:
+- The agent reads the account first.
+- Each change runs first as a Google check. The check changes nothing.
+- The agent shows you the change and applies it only after your yes.
+
+## Update
+
+The marketplace pins SEO-AEO-GEO Ultimate and Paid Media to one release of their authors. Your client gets new plugins and new versions only when it updates the marketplace.
 
 - **Claude Code**: auto-update is off by default for this marketplace. Turn it on in `/plugin` > **Marketplaces** > `isapp`, or update by hand:
 
@@ -83,14 +157,42 @@ The marketplace pins SEO-AEO-GEO Ultimate to one release of the author. A bot mo
   claude plugin marketplace update isapp
   ```
 
+  Then update a plugin, for example:
+
   ```bash
   claude plugin update seo-aeo-geo-ultimate@isapp
   ```
 
-- **claude.ai**: in **Customize > Plugins**, select **Check for updates** for the marketplace, or turn on **Sync automatically**.
+- **Claude chat**: in **Customize > Plugins**, select **Check for updates** for the marketplace, or turn on **Sync automatically**.
 - **Codex**: run `codex plugin marketplace upgrade isapp`.
 
-## Move to a new SEO-AEO-GEO Ultimate version (maintainers)
+## Problems
+
+**Claude Code does not find `ads@isapp` (or another plugin).**
+Update the marketplace: `claude plugin marketplace update isapp`. Then install again.
+
+**It still does not find it, or a plugin shows "failed to load".**
+Run `claude plugin marketplace list` and look at the source of `isapp`. It must be `GitHub (isap-ou/seo-analyzer-plugin)`. A marketplace from a local folder shows only the plugins of the branch that is checked out in that folder. To switch to GitHub:
+
+```bash
+claude plugin marketplace remove isapp
+```
+
+```bash
+claude plugin marketplace add isap-ou/seo-analyzer-plugin
+```
+
+The remove also uninstalls every plugin of this marketplace. Install them again after the add.
+
+**The agent has no SEO Analyzer tools.**
+Sign in: run `/mcp` in Claude Code, or open the **Connectors** tab of the plugin in the Claude chat.
+
+**The agent has no Google Ads tools.**
+Sign in to `seo-analyzer-ads` (see above). Then ask an ISAPP admin to check the switch **Ads: Google Ads tools** in the admin panel.
+
+## For maintainers
+
+### Move to a new SEO-AEO-GEO Ultimate version
 
 The workflow [`.github/workflows/bump-upstream.yml`](.github/workflows/bump-upstream.yml) runs every day and on demand (**Actions > Bump seo-aeo-geo-ultimate pin > Run workflow**). It runs [`.github/scripts/bump-upstream.sh`](.github/scripts/bump-upstream.sh), which does these steps:
 
@@ -103,20 +205,6 @@ The workflow [`.github/workflows/bump-upstream.yml`](.github/workflows/bump-upst
 The workflow then commits the change to `main` as "Pin seo-aeo-geo-ultimate to vX.Y.Z". It does not change the version of `seo-analyzer`: Claude Code takes the version of the author's plugin from that plugin's own manifest.
 
 The bot does not read the release notes. After a bot commit, check that `seo-analyzer-evidence` still matches the skills and schemas of the new version. To test the script, run it on a checkout: `.github/scripts/bump-upstream.sh .` (needs `gh` and `jq`).
-
-## The Ads plugin
-
-The Ads server is available only to the accounts that ISAPP turns it on for. Today these are the ISAPP admins. Each change runs first as a Google check and changes nothing. The agent shows you the change and applies it only after your yes. A change can spend money.
-
-In Claude Code, add the marketplace (see [Install](#install)), then run:
-
-```bash
-claude plugin install ads@isapp
-```
-
-`ads` declares `paid-media` as a dependency, so this one install adds both plugins. Then run `/mcp`, select `plugin:ads:seo-analyzer-ads` and sign in.
-
-In Codex, run `codex plugin add ads@isapp`. The Codex marketplace does not list `paid-media`: its author's repository has no Codex plugin manifest.
 
 ## Privacy and terms
 
